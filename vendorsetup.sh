@@ -27,9 +27,9 @@ if [ ! -d "hardware/xiaomi" ]; then
     git clone https://github.com/PixelEssence/xiaomi_hardware.git hardware/xiaomi --depth 1
 fi
 
-# Clone kernel/xiaomi/sm8250 and remove kernelsu from drivers/Kconfig
+# Clone kernel/xiaomi/sm8250
 if [ ! -d "kernel/xiaomi/sm8250" ]; then
-    git clone -b stable-bpf https://github.com/re-noroi/kernel_sm8250.git kernel/xiaomi/sm8250 --depth 1 && cd kernel/xiaomi/sm8250 && sed -i '/kernelsu/d' drivers/Kconfig && cd - > /dev/null
+    git clone https://github.com/Sanjis-Android-Playground/android_kernel_xiaomi_sm8250.git -b lineage-24.0 kernel/xiaomi/sm8250
 fi
 
 # Clone vendor/xiaomi/camera and clean up Android.bp
@@ -40,4 +40,14 @@ fi
 # Clone device/xiaomi/camera
 if [ ! -d "device/xiaomi/camera" ]; then
     git clone https://github.com/PixelEssence/android_device_xiaomo_camera.git device/xiaomi/camera -b aosp-17 --depth 1
+fi
+
+# Cherry-pick legacy IDisplayConfig 1.9 support in hardware/qcom-caf/sm8250/display
+if [ -d "hardware/qcom-caf/sm8250/display" ]; then
+    cd hardware/qcom-caf/sm8250/display
+    if ! git log -n 50 | grep -q "IDisplayConfig 1.9"; then
+        git fetch https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display.git 1cbea2dc17eba4241bcaa458eb919b48441e1bef 2>/dev/null || true
+        git cherry-pick 1cbea2dc17eba4241bcaa458eb919b48441e1bef 2>/dev/null || true
+    fi
+    cd - > /dev/null
 fi
