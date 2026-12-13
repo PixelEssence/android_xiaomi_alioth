@@ -17,6 +17,7 @@ from extract_utils.main import (
 )
 
 from aw8697_waveform_fixup import fixup_aw8697_waveform
+from mius_poll_fixup import fixup_mius_poll_timeout
 
 blob_fixups: blob_fixups_user_type = {
     (
@@ -24,6 +25,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/etc/vibrator/primitive_effect_2.bin',
         'vendor/etc/vibrator/primitive_effect_7.bin',
     ): blob_fixup().call(fixup_aw8697_waveform, need_tmp_dir=False),
+    'vendor/lib64/sensors.mius.proximity.so': blob_fixup()
+        .call(fixup_mius_poll_timeout, need_tmp_dir=False),
     'vendor/etc/init/init.batterysecret.rc': blob_fixup()
         .regex_replace('.*seclabel u:r:batterysecret:s0\n', ''),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
