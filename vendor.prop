@@ -1,7 +1,6 @@
 # Audio
 persist.vendor.audio.delta.refresh=true
 persist.vendor.audio.misound.disable=true
-ro.audio.monitorRotation=true
 ro.vendor.audio.enhance.support=false
 ro.vendor.audio.gain.support=true
 ro.vendor.audio.karaok.support=true
@@ -42,8 +41,6 @@ ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.set_idle_timer_ms=2000
 ro.surface_flinger.set_touch_timer_ms=2000
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
-persist.sys.sf.color_mode=0
-persist.sys.sf.native_mode=258
 
 # DisplayFeature
 ro.vendor.colorpick_adjust=true
@@ -54,7 +51,6 @@ ro.vendor.histogram.enable=true
 ro.vendor.fod.dimlayer.enable=true
 ro.vendor.cabc.enable=false
 ro.vendor.bcbc.enable=true
-ro.vendor.dfps.enable=false
 ro.vendor.soft_backlight.enable=true
 ro.vendor.hbm_backlight.enable=true
 ro.vendor.video_box.version=2
@@ -69,7 +65,6 @@ ro.vendor.display.default_fps=120
 ro.vendor.gcp.enable=1
 ro.vendor.sre=1
 persist.vendor.light.bit.switch=true
-ro.vendor.smart_dfps.enable=false
 ro.vendor.standard.video.enable=true
 ro.vendor.video.decode.only=false
 ro.vendor.whitepoint_calibration_enable=false
