@@ -20,6 +20,10 @@ from aw8697_waveform_fixup import fixup_aw8697_waveform
 from mius_poll_fixup import fixup_mius_poll_timeout
 
 blob_fixups: blob_fixups_user_type = {
+    # Only boost SDR content when HDR fills at least half the screen.
+    'vendor/etc/displayconfig/display_id_4630946736638489729.xml': blob_fixup()
+        .regex_replace(r'<minimumHdrPercentOfScreen>0</minimumHdrPercentOfScreen>',
+                       '<minimumHdrPercentOfScreen>0.5</minimumHdrPercentOfScreen>'),
     (
         'vendor/etc/vibrator/primitive_effect_1.bin',
         'vendor/etc/vibrator/primitive_effect_2.bin',
