@@ -31,6 +31,11 @@ PRODUCT_PACKAGES += \
 
 $(call inherit-product-if-exists, device/xiaomi/camera/miuicamera.mk)
 
+# Health: device-local Android polarity conversion; QTI kernel ABI is unchanged.
+PRODUCT_PACKAGES += \
+    android.hardware.health-service.alioth \
+    android.hardware.health-service.alioth_recovery
+
 # Init
 $(call soong_config_set,xiaomi_kona,variant_lib,//$(LOCAL_PATH):libvariant_xiaomi_alioth)
 
