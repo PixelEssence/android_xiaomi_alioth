@@ -18,12 +18,17 @@ from extract_utils.main import (
 
 from aw8697_waveform_fixup import fixup_aw8697_waveform
 from mius_poll_fixup import fixup_mius_poll_timeout
+from thermal_game_fixup import fixup_thermal_game
 
 blob_fixups: blob_fixups_user_type = {
     # Only boost SDR content when HDR fills at least half the screen.
     'vendor/etc/displayconfig/display_id_4630946736638489729.xml': blob_fixup()
         .regex_replace(r'<minimumHdrPercentOfScreen>0</minimumHdrPercentOfScreen>',
                        '<minimumHdrPercentOfScreen>0.5</minimumHdrPercentOfScreen>'),
+    (
+        'vendor/etc/thermal-india-mgame.conf',
+        'vendor/etc/thermal-mgame.conf',
+    ): blob_fixup().call(fixup_thermal_game, need_tmp_dir=False),
     (
         'vendor/etc/vibrator/primitive_effect_1.bin',
         'vendor/etc/vibrator/primitive_effect_2.bin',
