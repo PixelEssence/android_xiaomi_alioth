@@ -34,12 +34,12 @@ fi
 
 # Clone vendor/xiaomi/camera and clean up Android.bp
 if [ ! -d "vendor/xiaomi/camera" ]; then
-    git clone https://gitlab.com/johnmart19/vendor_xiaomi_camera vendor/xiaomi/camera -b aosp-16 --depth 1
+    git clone https://gitlab.com/johnmart19/vendor_xiaomi_camera vendor/xiaomi/camera -b aosp-17 --depth 1
 fi
 
 # Clone device/xiaomi/camera
 if [ ! -d "device/xiaomi/camera" ]; then
-    git clone https://github.com/PixelEssence/android_device_xiaomo_camera.git device/xiaomi/camera -b aosp-17 --depth 1
+    git clone https://github.com/PixelEssence/device_xiaomi_camera.git device/xiaomi/camera -b aosp-17 --depth 1
 fi
 
 # Cherry-pick legacy IDisplayConfig 1.9 support in hardware/qcom-caf/sm8250/display
