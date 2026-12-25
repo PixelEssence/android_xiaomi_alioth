@@ -10,6 +10,9 @@ TARGET_IS_VAB := true
 # Alioth uses the AW8697 legacy input-effect ABI.
 TARGET_USES_AW8697_VIBRATOR := true
 
+# Health: device-local Android polarity conversion; QTI kernel ABI is unchanged.
+TARGET_USES_ALIOTH_HEALTH := true
+
 # Inherit from sm8250-common
 $(call inherit-product, device/xiaomi/sm8250-common/kona.mk)
 
@@ -32,8 +35,6 @@ PRODUCT_PACKAGES += \
 $(call inherit-product-if-exists, device/xiaomi/camera/miuicamera.mk)
 
 # Health: device-local Android polarity conversion; QTI kernel ABI is unchanged.
-TARGET_USES_ALIOTH_HEALTH := true
-
 PRODUCT_PACKAGES += \
     android.hardware.health-service.alioth \
     android.hardware.health-service.alioth_recovery
