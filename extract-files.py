@@ -77,6 +77,13 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('remote_register_buf_attr'),
     'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so': blob_fixup()
         .binary_regex_replace(b'\x9A\x0A\x00\x94', b'\x1F\x20\x03\xD5'),
+    # NCS sensor callbacks can race StopNCSService() during camera teardown;
+    # return EInvalidState without logging EnqueueJob() as an error.
+    'vendor/lib64/libcamxncs.so': blob_fixup()
+        .binary_regex_replace(
+            b'\x8a\x00\x38\x37\xae\x00\x00\xf0',
+            b'\x17\x00\x00\x14\xae\x00\x00\xf0',
+        ),
 }  # fmt: skip
 
 namespace_imports = [
