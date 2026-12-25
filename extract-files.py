@@ -77,6 +77,11 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('remote_register_buf_attr'),
     'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so': blob_fixup()
         .binary_regex_replace(b'\x9A\x0A\x00\x94', b'\x1F\x20\x03\xD5'),
+    'vendor/etc/init/vendor.xiaomi.hardware.displayfeature@1.0-service.rc': blob_fixup()
+        .regex_replace(
+            r'(service vendor\.displayfeature-hal-1-0 /vendor/bin/hw/vendor\.xiaomi\.hardware\.displayfeature@1\.0-service\n(?:    [^\n]*\n)+)',
+            r'\g<1>\nservice displayfeature /vendor/bin/displayfeature\n    class hal\n    user system\n    group system graphics\n',
+        ),
     # NCS sensor callbacks can race StopNCSService() during camera teardown;
     # return EInvalidState without logging EnqueueJob() as an error.
     'vendor/lib64/libcamxncs.so': blob_fixup()
@@ -89,6 +94,7 @@ blob_fixups: blob_fixups_user_type = {
 namespace_imports = [
     'hardware/qcom-caf/common/libqti-perfd-client',
     'hardware/qcom-caf/sm8250',
+    'hardware/xiaomi',
     'vendor/qcom/opensource/display',
     'vendor/xiaomi/sm8250-common',
 ]
